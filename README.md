@@ -90,16 +90,25 @@ Pattern D steps back from all three: A, B and C show how data is released and wh
 
 ## Run it
 
+To see the available patterns without contacting a fabric, clone the
+repository and list them.
+
 ```bash
 git clone https://github.com/usareur-af/hello-galaxy-partner-data-sharing
 cd hello-galaxy-partner-data-sharing
 
-# confirm goat can see a fabric (a context named my-goatnet shown):
+bin/hello-zenoh list
+```
+
+Before running a pattern, check the [prerequisites](#prerequisites).
+Replace `my-goatnet` throughout with your context. Continue only if the
+health check succeeds for that context.
+
+```bash
 goat --context my-goatnet health    # should print a per-class health table
 
-bin/hello-zenoh A-rel-them           # run a pattern, narrated (active context by default)
-bin/hello-zenoh all                  # run all four in order
-bin/hello-zenoh list                 # list the patterns
+bin/hello-zenoh A-rel-them --env my-goatnet   # run one pattern on the context checked above
+bin/hello-zenoh all --env my-goatnet   # run all four in order
 ```
 
 Each pattern is a folder with a `README.md` (read it cold) and a `run.sh` (the
